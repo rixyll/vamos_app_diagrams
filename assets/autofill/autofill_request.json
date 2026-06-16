@@ -1,0 +1,52 @@
+{
+    "template": 1, // excel file type: празен шаблон
+    "competingOffers": [2, 4, 78], // excel file type: ценоразпис
+    "attachOffers": true,
+    "autofillInstructions": [
+        {
+            "position": 3,
+            "title": "Количество",
+            "inserted": false,
+            "data_type": "E",
+            "format": "Референция"
+        },
+        {
+            "position": 4,
+            "title": "Доставка",
+            "inserted": false,
+            "data_type": "F",
+            "format": "Само число"
+        },
+        {
+            "position": 5,
+            "title": "Ед. цена",
+            "inserted": false,
+            "data_type": "Source of D"
+        },
+        {
+            "position": 6,
+            "title": null,
+            "inserted": false,
+            "data_type": null
+        },
+        {
+            "position": 7,
+            "title": "Отстъпка",
+            "inserted": true,
+            "data_type": "F",
+            "format": "Референция"
+        },
+        {
+            "position": 8,
+            "title": null,
+            "inserted": false,
+            "data_type": null
+        },
+        {
+            "position": 9,
+            "title": "Доп. инфо.",
+            "inserted": false,
+            "data_type": "Source of F"
+        }
+    ]
+}

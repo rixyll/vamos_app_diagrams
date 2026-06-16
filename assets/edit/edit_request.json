@@ -1,0 +1,16 @@
+{
+    "metadata": {
+        "fileType": "edit form",
+        "formatVersion": 0
+    },
+    "fileId": 22,
+    "absolutePath": "/asd/asd/Файлове/asd.xlsx",
+    "nickname": "asdasdasd",
+    "currency": "BGN",
+    "type": "ценоразпис",
+    "columns": {
+        "номерация": 1,
+        "описание": 2,
+        "C": 6
+    }
+}

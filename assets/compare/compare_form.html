@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>Сравнение на файлове</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    padding: 30px;
+}
+
+.container {
+    width: 600px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #cfcfcf;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.section-box {
+    border: 1px solid #e2e2e2;
+    background: #fafafa;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+select {
+    height: 36px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 0 8px;
+}
+
+button {
+    height: 36px;
+    border: 1px solid #1976d2;
+    background: #1976d2;
+    color: white;
+    border-radius: 4px;
+    padding: 0 12px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1565c0;
+}
+
+.remove-btn,
+.remove-file {
+    background: #d32f2f;
+    border-color: #d32f2f;
+}
+
+.remove-btn:hover,
+.remove-file:hover {
+    background: #b71c1c;
+}
+
+.small-label {
+    font-size: 13px;
+    color: #444;
+}
+
+.column-select {
+    width: 90px;
+}
+
+/* ---------- Color selector ---------- */
+
+.color-selector {
+    position: relative;
+    display: inline-block;
+}
+
+.color-box {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    cursor: pointer;
+    background: white;
+}
+
+.color-box.transparent {
+    background:
+        linear-gradient(
+            45deg,
+            transparent 46%,
+            red 46%,
+            red 54%,
+            transparent 54%
+        );
+}
+
+.color-popup {
+    display: none;
+    position: absolute;
+    top: 42px;
+    left: 0;
+    width: 175px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 8px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.color-popup.show {
+    display: block;
+}
+
+.preset-colors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.preset-color {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #999;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.preset-transparent {
+    background:
+        linear-gradient(
+            45deg,
+            transparent 46%,
+            red 46%,
+            red 54%,
+            transparent 54%
+        );
+}
+
+.custom-color {
+    width: 100%;
+    height: 32px;
+    padding: 0;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Сравнение на файлове</h2>
+
+    <!-- Главен файл -->
+    <div class="form-group">
+        <label>Главен файл</label>
+
+        <select>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+    </div>
+
+    <!-- Файлове за сравнение -->
+    <div class="form-group">
+
+        <label>Файлове за сравнение</label>
+
+        <div id="comparisonFiles">
+
+            <div class="row section-box comparison-file">
+
+                <select>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                </select>
+
+                <button type="button" class="remove-file">
+                    Remove
+                </button>
+
+            </div>
+
+        </div>
+
+        <button type="button" id="addFile">
+            Add File
+        </button>
+
+    </div>
+
+    <!-- Колони за сравнение -->
+    <div class="form-group">
+
+        <label>Колони за сравнение</label>
+
+        <div id="comparisonColumns"></div>
+
+        <button type="button" id="addColumn">
+            Add Column
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function createColorSelector() {
+    return `
+        <div class="color-selector">
+
+            <div class="color-box transparent"
+                 data-color="transparent">
+            </div>
+
+            <div class="color-popup">
+
+                <div class="preset-colors">
+
+                    <div class="preset-color"
+                         style="background:#ff0000"
+                         data-color="#ff0000"></div>
+
+                    <div class="preset-color"
+                         style="background:#00cc00"
+                         data-color="#00cc00"></div>
+
+                    <div class="preset-color"
+                         style="background:#0066ff"
+                         data-color="#0066ff"></div>
+
+                    <div class="preset-color"
+                         style="background:#ffff00"
+                         data-color="#ffff00"></div>
+
+                    <div class="preset-color"
+                         style="background:#ff9900"
+                         data-color="#ff9900"></div>
+
+                    <div class="preset-color"
+                         style="background:#cc00cc"
+                         data-color="#cc00cc"></div>
+
+                    <div class="preset-color preset-transparent"
+                         data-color="transparent"></div>
+
+                </div>
+
+                <input type="color" class="custom-color">
+
+            </div>
+
+        </div>
+    `;
+}
+
+/* ---------- Comparison files ---------- */
+
+document.getElementById('addFile').addEventListener('click', () => {
+
+    const row = document.createElement('div');
+
+    row.className = 'row section-box comparison-file';
+
+    row.innerHTML = `
+        <select>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+        </select>
+
+        <button type="button" class="remove-file">
+            Remove
+        </button>
+    `;
+
+    document.getElementById('comparisonFiles')
+        .appendChild(row);
+});
+
+document.addEventListener('click', e => {
+
+    if (!e.target.classList.contains('remove-file')) {
+        return;
+    }
+
+    const container =
+        document.getElementById('comparisonFiles');
+
+    if (container.children.length <= 1) {
+        return;
+    }
+
+    e.target.parentElement.remove();
+});
+
+/* ---------- Comparison columns ---------- */
+
+document.getElementById('addColumn').addEventListener('click', () => {
+
+    const row = document.createElement('div');
+
+    row.className = 'row section-box comparison-column';
+
+    row.innerHTML = `
+        <span class="small-label">Колона</span>
+
+        <select class="column-select">
+            <option>D</option>
+            <option>E</option>
+            <option>F</option>
+        </select>
+
+        <span class="small-label">
+            Най-висока цена
+        </span>
+
+        ${createColorSelector()}
+
+        <span class="small-label">
+            Най-ниска цена
+        </span>
+
+        ${createColorSelector()}
+
+        <button
+            type="button"
+            class="remove-btn remove-column">
+            Remove
+        </button>
+    `;
+
+    document.getElementById('comparisonColumns')
+        .appendChild(row);
+});
+
+document.addEventListener('click', e => {
+
+    if (e.target.classList.contains('remove-column')) {
+        e.target.parentElement.remove();
+        return;
+    }
+
+    if (e.target.classList.contains('color-box')) {
+
+        document.querySelectorAll('.color-popup')
+            .forEach(p => p.classList.remove('show'));
+
+        e.target.nextElementSibling
+            .classList.add('show');
+
+        e.stopPropagation();
+        return;
+    }
+
+    if (e.target.classList.contains('preset-color')) {
+
+        const popup =
+            e.target.closest('.color-popup');
+
+        const box =
+            popup.previousElementSibling;
+
+        const color =
+            e.target.dataset.color;
+
+        if (color === 'transparent') {
+
+            box.classList.add('transparent');
+            box.style.backgroundColor = '';
+
+        } else {
+
+            box.classList.remove('transparent');
+            box.style.backgroundColor = color;
+        }
+
+        box.dataset.color = color;
+
+        popup.classList.remove('show');
+
+        e.stopPropagation();
+        return;
+    }
+
+    document.querySelectorAll('.color-popup')
+        .forEach(p => p.classList.remove('show'));
+});
+
+document.addEventListener('input', e => {
+
+    if (!e.target.classList.contains('custom-color')) {
+        return;
+    }
+
+    const popup =
+        e.target.closest('.color-popup');
+
+    const box =
+        popup.previousElementSibling;
+
+    box.classList.remove('transparent');
+    box.style.backgroundColor = e.target.value;
+    box.dataset.color = e.target.value;
+});
+
+</script>
+
+</body>
+</html>

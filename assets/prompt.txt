@@ -1,0 +1,15 @@
+the form needs to be adjusted
+1. New section between 3 and 4
+1.2 Decide what will be put in the sheet
+1.2.1 Option 1 "Най-добър кандидат"
+1.2.1.1 You can choose "min" or "max"
+1.2.1.2 You can choose which thing to min or max [D, E, F]
+1.2.2 Option 2 "Средна стойност"
+1.2.2.1 You can choose what to take the average of [D, E, F]
+1.3 The table can't be edited without choosing
+1.4 The table is reset upon switching choice
+1.5 When Option 2 is selected the only thing in the drop down menu is the column selected in 1.2.2.2
+1. Small tweak "Само число" -> "Стойност"
+2. Small tweak 2 [D, E, F, Source of D, Source of E, Source of F] -> [D, E, F, Произход]
+3. The table is reset when changing the files if a value in the code (make a dummy value set to false) is set
+4. 

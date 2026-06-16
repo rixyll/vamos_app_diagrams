@@ -1,0 +1,249 @@
+:root {
+  --primary-color: #333;
+  --line-color: #ccc;
+  --arrow-color: #000;
+  --accent-pink: #d1b3ff;
+  --scenario-border: #4a90e2;
+  --scenario-bg: rgba(74, 144, 226, 0.02);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 40px;
+  background-color: #fafafa;
+  color: #333;
+}
+
+.diagram-wrapper {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  /* Extra left/right padding so far-left and far-right headers don't clip */
+  padding: 40px 60px; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+
+.diagram-header {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 50px;
+}
+
+/* Coordinate boundaries container */
+.diagram-area {
+  position: relative;
+  width: 100%;
+}
+
+/* Lifelines Grid background lines */
+.lifelines-bg {
+  position: absolute;
+  top: 40px;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.lifeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--line-color);
+  transform: translateX(-50%);
+}
+
+/* Header row with absolute positions */
+.lifeline-header-row {
+  position: relative;
+  height: 40px;
+  margin-bottom: 30px;
+}
+
+.lifeline-header {
+  position: absolute;
+  transform: translateX(-50%);
+  font-weight: bold;
+  font-size: 18px;
+  text-align: center;
+  background: white;
+  padding: 0 10px;
+  z-index: 10;
+}
+
+/* Events and Scenarios */
+.events-container {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.event-row {
+  position: relative;
+  min-height: 60px;
+  width: 100%;
+}
+
+/* Message Arrow Line */
+.message-arrow {
+  position: absolute;
+  height: 2px;
+  background-color: var(--arrow-color);
+  top: 15px;
+}
+
+.message-arrow::after {
+  content: '';
+  position: absolute;
+  top: -4px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+/* Left-to-right arrow */
+.arrow-ltr::after {
+  right: 0;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--arrow-color);
+}
+
+/* Right-to-left arrow */
+.arrow-rtl::after {
+  left: 0;
+  border-width: 5px 8px 5px 0;
+  border-color: transparent var(--arrow-color) transparent transparent;
+}
+
+/* Double-headed arrow */
+.arrow-double::after {
+  right: 0;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent var(--arrow-color);
+}
+.arrow-double::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 8px 5px 0;
+  border-color: transparent var(--arrow-color) transparent transparent;
+}
+
+/* Content block styling */
+.event-content-box {
+  position: absolute;
+  top: 25px;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  font-size: 13px;
+  width: 200px;
+  transform: translateX(-50%);
+  z-index: 15;
+}
+
+.event-title {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #111;
+  text-align: center;
+}
+
+.row-element-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.row-element {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fdfdfd;
+  border: 1px dashed #ddd;
+  padding: 4px 6px;
+  border-radius: 2px;
+}
+
+.row-element img {
+  max-height: 40px;
+  object-fit: contain;
+}
+
+.element-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.element-btn {
+  background-color: #efefef;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  font-size: 10px;
+  padding: 2px 5px;
+  text-decoration: none;
+  color: #333;
+}
+
+.element-btn:hover {
+  background-color: #ddd;
+}
+
+/* Pink highlighted task pill annotations */
+.annotation-pill {
+  position: absolute;
+  transform: translateX(-50%);
+  background-color: var(--accent-pink);
+  border: 1px solid #a389d4;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  top: 10px;
+  z-index: 12;
+}
+
+/* Scenario Border Elements */
+.scenario-box {
+  border: 2px solid var(--scenario-border);
+  background-color: var(--scenario-bg);
+  border-radius: 6px;
+  padding: 20px;
+  margin: 15px 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.scenario-label {
+  position: absolute;
+  top: 15px;
+  left: 10px;
+  font-weight: bold;
+  color: var(--scenario-border);
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 1px;
+}

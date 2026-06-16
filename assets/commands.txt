@@ -1,0 +1,8 @@
+commands.txt
+
+uv run main_file_info_check.py --inputPath "temp/check_info_2026-06-09T14:12:00.json" --outputPath "temp/response_2026-06-09T14:12:42.json"
+
+uv run main_file_info_upload.py --inputPath "temp/check_info_2026-06-09T14:12:00.json" --outputPath "temp/response_2026-06-09T14:12:42.json"
+
+uv run main_file_info_edit.py --inputPath "temp/check_info_2026-06-09T14:12:00.json" --outputPath "temp/response_2026-06-09T14:12:42.json"
+
