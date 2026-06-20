@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Edit File Info Sequence Diagram</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="diagram"></div>
+
+    <script>
+      const root_folder = ".";
+      const config = {
+        title: "File Info Edit",
+        columns: ["User", "PHP", "Python", "DB"],
+        flow: [
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "click edit",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "User",
+            title: "serve form",
+            elements: [
+              {
+                type: "image",
+                src: "assets/edit/file_info_edit_form.png",
+                buttons: [
+                  { text: "image", url: "assets/edit/file_info_edit_form.png" },
+                  { text: "html", url: "assets/edit/file_info_edit_form.html" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "click save",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "Python",
+            title: "try to save",
+            elements: [
+              {
+                type: "text",
+                value:
+                  "uv run main.file_info_edit_form.submit.py --inputPath tmp1.json --outputPath tmp2.json",
+                buttons: [
+                  {
+                    text: "tmp1.json",
+                    url: "assets/edit/file_info_edit_form.submit.request.json",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "Python",
+            to: "PHP",
+            title: "error response",
+            elements: [
+              {
+                type: "text",
+                value: "response",
+                buttons: [
+                  {
+                    text: "tmp2.json",
+                    url: "assets/edit/file_info_edit_form.submit.response2.json",
+                  },
+                ],
+              },
+            ],
+          },
+
+          {
+            type: "message",
+            from: "PHP",
+            to: "Python",
+            title: "try to save",
+            elements: [
+              {
+                type: "text",
+                value:
+                  "uv run main.file_info_edit_form.submit.py --inputPath tmp1.json --outputPath tmp2.json",
+                buttons: [
+                  {
+                    text: "tmp1.json",
+                    url: "assets/edit/file_info_edit_form.submit.request.json",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "Python",
+            to: "DB",
+            title: "update db",
+            elements: [
+              {
+                type: "text",
+                value: "SQL",
+                buttons: [
+                  {
+                    text: "UML",
+                    url: "assets/sql/excel_file_db_uml.png",
+                  },
+                  { text: "All Tables", url: "assets/sql/0.sql" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "Python",
+            to: "PHP",
+            title: "success response",
+            elements: [
+              {
+                type: "text",
+                value: "response",
+                buttons: [
+                  {
+                    text: "tmp2.json",
+                    url: "assets/edit/file_info_edit_form.submit.response.json",
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      };
+    </script>
+    <script src="diagram.js"></script>
+    <script>
+      drawDiagram(config, "diagram");
+    </script>
+  </body>
+</html>

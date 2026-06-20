@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "fileType": "file_info_edit_form.submit.request",
+    "formatVersion": 0
+  },
+  "file_info.id": 44,
+  "file_info.file_abs_path": "/asd/asd/Файлове/asd.xlsx", // only for changing the parent folder
+  "file_info.nickname": "asdasdasd",
+  "file_info.currency": "EUR",
+  "file_info.file_type_id": 0,
+  "columns": {
+    // column position index : column_label_id
+    "0": 0,
+    "1": 1,
+    "5": 2
+  }
+}

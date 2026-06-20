@@ -1,8 +1,6 @@
-commands.txt
-
-uv run main_file_info_check.py --inputPath "temp/check_info_2026-06-09T14:12:00.json" --outputPath "temp/response_2026-06-09T14:12:42.json"
-
-uv run main_file_info_upload.py --inputPath "temp/check_info_2026-06-09T14:12:00.json" --outputPath "temp/response_2026-06-09T14:12:42.json"
-
-uv run main_file_info_edit.py --inputPath "temp/check_info_2026-06-09T14:12:00.json" --outputPath "temp/response_2026-06-09T14:12:42.json"
-
+uv run main.compare_form.submit.py --inputPath tmp1.json --outputPath tmp2.json
+uv run main.file_info_edit_form.submit.py --inputPath tmp1.json --outputPath tmp2.json
+uv run main.autofill_form.get_headers.py --inputPath tmp1.json --outputPath tmp2.json
+uv run main.autofill_form.submit.py --inputPath tmp1.json --outputPath tmp2.json
+uv run main.file_upload_form.autofill.py --inputPath tmp1.json --outputPath tmp2.json
+uv run main.file_upload_form.submit.py --inputPath tmp1.json --outputPath tmp2.json

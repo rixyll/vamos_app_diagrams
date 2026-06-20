@@ -1,0 +1,20 @@
+{
+  "metadata": {
+    "fileType": "compare_form.submit.request",
+    "formatVersion": 0
+  },
+  "mainFile": 1, // file_info.id
+  "competingOffers": [2, 4, 78], // [file_info.id]
+  "columns": [
+    {
+      "label.id": 1,
+      "minColor": null,
+      "maxColor": "#f00a5e"
+    },
+    {
+      "label.id": 3,
+      "minColor": "#b0da09",
+      "maxColor": null
+    }
+  ]
+}

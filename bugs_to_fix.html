@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Vertical List Layout</title>
+    <style>
+      /* Basic page reset for cleaner look */
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: #f4f4f5;
+        padding: 20px;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Container for the vertical list */
+      .list-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        max-width: 900px; /* Adjust based on your overall page width */
+      }
+
+      /* The dynamic-size row element */
+      .list-row {
+        display: flex;
+        align-items: stretch; /* Allows the image to stretch to the tallest element */
+        gap: 20px;
+        min-height: 120px; /* Ensures a baseline height, but allows it to grow */
+        background: #ffffff;
+        padding: 16px;
+        border-radius: 12px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        box-sizing: border-box;
+      }
+
+      /* Checkbox: Stays exactly 32x32px and centers itself vertically */
+      .row-checkbox {
+        flex: 0 0 auto;
+        width: 32px;
+        height: 32px;
+        align-self: center; /* Keeps it centered even if the row gets very tall */
+        cursor: pointer;
+        accent-color: #007bff;
+      }
+
+      /* * Image: flex: 1 allows it to stretch horizontally.
+         * aspect-ratio ensures it grows taller as it gets wider.
+         * object-fit: cover prevents distortion if the text forces the row to be taller than the image's aspect ratio.
+         */
+      .row-image {
+        flex: 1 1 0;
+        min-width: 0;
+        aspect-ratio: 16 / 9; /* Adjust this ratio (e.g., 4/3, 1/1) based on your preference */
+        object-fit: cover;
+        border-radius: 8px;
+        background-color: #e4e4e7; /* Fallback color */
+      }
+
+      /* Text container: Strictly limited to 300px max width, grows vertically */
+      .row-text {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 300px;
+        align-self: center; /* Keeps text centered vertically within the row */
+        font-size: 14px;
+        color: #3f3f46;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="list-container">
+      <div class="list-row">
+        <input type="checkbox" class="row-checkbox" />
+        <img src="assets/bugs/0.png" alt="Landscape" class="row-image" />
+        <div class="row-text">Като отворя сайта виждам това</div>
+      </div>
+
+      <div class="list-row">
+        <input type="checkbox" class="row-checkbox" />
+        <!-- <img
+          src="https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80"
+          alt="Forest"
+          class="row-image"
+        /> -->
+        <div class="row-text">
+          timestamp-овете за кога са пуснати request-овете бяха грешни.
+          показваха UTC май
+        </div>
+      </div>
+
+      <div class="list-row">
+        <input type="checkbox" class="row-checkbox" />
+        <div class="row-text">
+          Да се премахнат сегашните файлове. Някои от тях нямаха копче за
+          триене!
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

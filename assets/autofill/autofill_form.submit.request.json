@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "fileType": "autofill_form.submit.request",
+    "formatVersion": 0
+  },
+  "template": 1, // excel file type: празен шаблон
+  "competingOffers": [2, 4, 78], // excel file type: ценоразпис
+  "attachOffers": true,
+  "autofillInstructions": [
+    {
+      "columnPosition": 3, // 0 indexed
+      "newTitle": null, // this one had a header initially so user can't change it
+      "column_labels.id": 3,
+      "inserted": false, // whether column was pre existing or should be inserted
+      "dataFormat": "референция"
+    },
+    {
+      "columnPosition": 5,
+      "newTitle": null,
+      "column_labels.id": 2,
+      "inserted": false,
+      "dataFormat": "стойност"
+    },
+    {
+      "columnPosition": 6,
+      "newTitle": "Идва от",
+      "column_labels.id": null, // if "Произход" is chosen
+      "inserted": true,
+      "dataFormat": "стойност"
+    }
+  ]
+}

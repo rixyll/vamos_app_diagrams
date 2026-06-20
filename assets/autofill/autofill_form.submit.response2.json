@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "fileType": "autofill_form.submit.response",
+    "formatVersion": 0
+  },
+  "success": false,
+  "errorType": "script failed",
+  "messageToUser": "Something unknown went wrong.",
+  "stackTrace": "..."
+}

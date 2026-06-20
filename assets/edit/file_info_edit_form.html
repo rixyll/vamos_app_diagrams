@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Form</title>
+
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 20px;
+      }
+
+      .container {
+        width: 600px;
+        border: 1px solid #999;
+        padding: 20px;
+      }
+
+      label {
+        display: block;
+        margin: 16px 0 6px;
+      }
+
+      input,
+      select,
+      button {
+        min-height: 40px;
+        font: inherit;
+      }
+
+      input[type="file"],
+      select {
+        width: 100%;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .row select {
+        flex: 1;
+      }
+
+      .list-item {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .mapping-field {
+        width: 180px;
+        height: 34px;
+        border: 1px solid #999;
+        padding: 0 8px;
+        box-sizing: border-box;
+      }
+
+      .fixed-label {
+        display: flex;
+        align-items: center;
+        background: #f5f5f5;
+      }
+
+      .column-input {
+        width: 120px;
+        height: 34px;
+        padding: 0 8px;
+        box-sizing: border-box;
+      }
+
+      .remove-btn,
+      .remove-space {
+        width: 120px;
+        height: 34px;
+        box-sizing: border-box;
+      }
+
+      button {
+        height: 34px;
+        padding: 0 12px;
+      }
+
+      .actions {
+        margin-top: 10px;
+      }
+
+      .help-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        margin-left: 6px;
+        border-radius: 50%;
+        background: #1976d2;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .help-modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        justify-content: center;
+        align-items: center;
+      }
+
+      .help-modal-content {
+        width: 300px;
+        height: 300px;
+        background: white;
+        border-radius: 8px;
+        padding: 12px;
+        overflow-y: auto;
+        position: relative;
+      }
+
+      .help-modal-close {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .help-image {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        margin: 8px 0;
+      }
+
+      .action-buttons {
+        margin-top: 25px;
+        display: flex;
+        gap: 10px;
+      }
+
+      #acceptBtn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .spinner {
+        width: 16px;
+        height: 16px;
+        margin-top: 8px;
+        border: 2px solid #ddd;
+        border-top: 2px solid #1976d2;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      .success-text {
+        margin-top: 8px;
+        color: green;
+        font-size: 12px;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <!-- File Type Help -->
+  <div class="help-modal" id="fileTypeHelp">
+    <div class="help-modal-content">
+      <span class="help-modal-close" onclick="closeHelp('fileTypeHelp')"
+        >&times;</span
+      >
+
+      <h3>File Type Help</h3>
+
+      <p>Select the type that matches the uploaded file format.</p>
+
+      <img
+        class="help-image"
+        src="https://via.placeholder.com/260x100?text=File+Type+A"
+        alt="Type A Example"
+      />
+
+      <p>Type A files use the standard structure.</p>
+
+      <img
+        class="help-image"
+        src="https://via.placeholder.com/260x100?text=File+Type+B"
+        alt="Type B Example"
+      />
+
+      <p>Type B files use the alternate structure.</p>
+    </div>
+  </div>
+
+  <!-- Column Mapping Help -->
+  <div class="help-modal" id="mappingHelp">
+    <div class="help-modal-content">
+      <span class="help-modal-close" onclick="closeHelp('mappingHelp')"
+        >&times;</span
+      >
+
+      <h3>Column Mapping Help</h3>
+
+      <p>Specify which spreadsheet column contains each value.</p>
+
+      <img
+        class="help-image"
+        src="https://via.placeholder.com/260x120?text=Example+Spreadsheet"
+        alt="Spreadsheet Example"
+      />
+
+      <p>Example:</p>
+
+      <ul>
+        <li>X → Column 1</li>
+        <li>Y → Column 2</li>
+        <li>C → Column 3</li>
+      </ul>
+
+      <img
+        class="help-image"
+        src="https://via.placeholder.com/260x80?text=Mapping+Example"
+        alt="Mapping Example"
+      />
+    </div>
+  </div>
+
+  <body>
+    <div class="container">
+      <label>Локация на запазване</label>
+      <div style="display: flex; flex-direction: row">
+        <button type="button">Избери Локация</button>
+        <p>Файлове/Папка1/</p>
+      </div>
+
+      <hr />
+
+      <label>Прякор на файла</label>
+      <input class="row" type="text" />
+
+      <label>Валута</label>
+      <div class="row">
+        <select id="currency">
+          <option>EUR</option>
+          <option>BGN</option>
+        </select>
+        <button type="button" onclick="addCurrency()">+</button>
+      </div>
+
+      <div>
+        <label>
+          Тип на файла
+          <span class="help-icon" onclick="openHelp('fileTypeHelp')">?</span>
+        </label>
+      </div>
+      <select>
+        <option>Ценоразпис</option>
+        <option>Шаблон за попълване</option>
+      </select>
+
+      <label>
+        Описание на колони
+        <span class="help-icon" onclick="openHelp('fileTypeHelp')">?</span>
+      </label>
+
+      <div id="items">
+        <!-- Fixed X -->
+        <div class="list-item">
+          <div class="mapping-field fixed-label">Номерация</div>
+          <input class="column-input" type="text" placeholder="Колона" />
+          <div class="remove-space"></div>
+        </div>
+
+        <!-- Fixed Y -->
+        <div class="list-item">
+          <div class="mapping-field fixed-label">Описание</div>
+          <input class="column-input" type="text" placeholder="Колона" />
+          <div class="remove-space"></div>
+        </div>
+      </div>
+
+      <div class="row actions">
+        <button type="button" onclick="addItem()">Добави описание</button>
+        <button type="button" onclick="addContentOption()">
+          + Нов тип колона
+        </button>
+      </div>
+      <div class="action-buttons">
+        <button type="button" id="acceptBtn">Готово</button>
+
+        <button type="button" id="cancelBtn">Отмени</button>
+      </div>
+
+      <div id="checkStatus"></div>
+    </div>
+
+    <script>
+      let contentOptions = ["C", "D", "E", "F"];
+
+      function addCurrency() {
+        const value = prompt("Нова валута:");
+        if (!value) return;
+
+        document.getElementById("currency").add(new Option(value, value));
+      }
+
+      function addContentOption() {
+        const value = prompt("Нов тип колона:");
+        if (!value) return;
+
+        contentOptions.push(value);
+
+        document.querySelectorAll(".content-select").forEach((select) => {
+          select.add(new Option(value, value));
+        });
+      }
+
+      function addItem() {
+        const row = document.createElement("div");
+        row.className = "list-item";
+
+        row.innerHTML = `
+        <select class="mapping-field content-select">
+            ${contentOptions.map((v) => `<option>${v}</option>`).join("")}
+        </select>
+
+        <input class="column-input" type="text" placeholder="Колона">
+
+        <button
+            type="button"
+            class="remove-btn"
+            onclick="this.parentElement.remove()">
+            Премахни
+        </button>
+    `;
+
+        document.getElementById("items").appendChild(row);
+      }
+
+      function openHelp(id) {
+        document.getElementById(id).style.display = "flex";
+      }
+
+      function closeHelp(id) {
+        document.getElementById(id).style.display = "none";
+      }
+
+      // Close when clicking outside popup
+      document.querySelectorAll(".help-modal").forEach((modal) => {
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      });
+
+      document.getElementById("checkBtn").addEventListener("click", () => {
+        const status = document.getElementById("checkStatus");
+        const acceptBtn = document.getElementById("acceptBtn");
+
+        acceptBtn.disabled = true;
+
+        status.innerHTML = '<div class="spinner"></div>';
+
+        setTimeout(() => {
+          status.innerHTML = '<div class="success-text">12 реда намерени</div>';
+
+          acceptBtn.disabled = false;
+        }, 1000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>File Upload Sequence Diagram</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="diagram"></div>
+
+    <script>
+      const root_folder = ".";
+      const config = {
+        title: "File Upload",
+        columns: ["User", "PHP", "Python", "DB"],
+        flow: [
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "click upload",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "User",
+            title: "serve form",
+            elements: [
+              {
+                type: "image",
+                src: "assets/upload/upload_form.png",
+                buttons: [
+                  { text: "image", url: "assets/upload/upload_form.png" },
+                  { text: "html", url: "assets/upload/file_upload_form.html" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "upload file",
+            elements: [],
+          },
+          {
+            type: "annotation",
+            column: "PHP",
+            text: "save file temporarily on disk",
+          },
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "request form autofill",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "Python",
+            title: "request form autofill",
+            elements: [
+              {
+                type: "text",
+                value:
+                  'uv run main.file_upload_form.autofill.py --inputPath "tmp1.json" --outputPath "tmp2.json"',
+                buttons: [
+                  {
+                    text: "tmp1.json",
+                    url: "assets/upload/file_upload_form.autofill.request.json",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "scenario",
+            name: "Scenario 1: Full info returned",
+            flow: [
+              {
+                type: "message",
+                from: "Python",
+                to: "PHP",
+                title: "full info response",
+                elements: [
+                  {
+                    type: "text",
+                    value: "response",
+                    buttons: [
+                      {
+                        text: "tmp2.json",
+                        url: "assets/upload/file_upload_form.autofill.response.json",
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "scenario",
+            name: "Scenario 2: Partial info returned",
+            flow: [
+              {
+                type: "message",
+                from: "Python",
+                to: "PHP",
+                title: "partial info response",
+                elements: [
+                  {
+                    type: "text",
+                    value: "response",
+                    buttons: [
+                      {
+                        text: "tmp2.json",
+                        url: "assets/upload/file_upload_form.autofill.response2.json",
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "create new column label",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "DB",
+            title: "update db",
+            elements: [
+              {
+                type: "text",
+                value: "SQL",
+                buttons: [
+                  {
+                    text: "UML",
+                    url: "assets/sql/excel_file_db_uml.png",
+                  },
+                  { text: "All Tables", url: "assets/sql/0.sql" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "click save",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "Python",
+            title: "try to save",
+            elements: [
+              {
+                type: "text",
+                value:
+                  "uv run main.file_upload_form.submit.py --inputPath tmp3.json --outputPath tmp4.json",
+                buttons: [
+                  {
+                    text: "tmp3.json",
+                    url: "assets/upload/file_upload_form.submit.request.json",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "Python",
+            to: "PHP",
+            title: "error response",
+            elements: [
+              {
+                type: "text",
+                value: "response",
+                buttons: [
+                  {
+                    text: "tmp4.json",
+                    url: "assets/upload/file_upload_form.submit.response2.json",
+                  },
+                ],
+              },
+            ],
+          },
+
+          {
+            type: "message",
+            from: "PHP",
+            to: "Python",
+            title: "try to save",
+            elements: [
+              {
+                type: "text",
+                value:
+                  "uv run main.file_upload_form.submit.py --inputPath tmp3.json --outputPath tmp4.json",
+                buttons: [
+                  {
+                    text: "tmp3.json",
+                    url: "assets/upload/file_upload_form.submit.request.json",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "annotation",
+            column: "Python",
+            text: "save file to final location",
+          },
+          {
+            type: "message",
+            from: "Python",
+            to: "DB",
+            title: "update db",
+            elements: [
+              {
+                type: "text",
+                value: "SQL",
+                buttons: [
+                  {
+                    text: "UML",
+                    url: "assets/sql/excel_file_db_uml.png",
+                  },
+                  { text: "All Tables", url: "assets/sql/0.sql" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "Python",
+            to: "PHP",
+            title: "success response",
+            elements: [
+              {
+                type: "text",
+                value: "response",
+                buttons: [
+                  {
+                    text: "tmp4.json",
+                    url: "assets/upload/file_upload_form.submit.response.json",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "annotation",
+            column: "PHP",
+            text: "delete temp file",
+          },
+        ],
+      };
+    </script>
+    <script src="diagram.js"></script>
+    <script>
+      drawDiagram(config, "diagram");
+    </script>
+  </body>
+</html>

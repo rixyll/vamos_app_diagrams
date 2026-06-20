@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "fileType": "autofill_form.get_headers.response",
+    "formatVersion": 0
+  },
+  "templateFileHeaders": [
+    "Номер",
+    "Описание",
+    "абв",
+    "",
+    "Количество",
+    "",
+    "Ед. цена",
+    "Произход",
+    "",
+    "",
+    "Доп. инфо."
+  ]
+}

@@ -5,6 +5,9 @@
   --accent-pink: #d1b3ff;
   --scenario-border: #4a90e2;
   --scenario-bg: rgba(74, 144, 226, 0.02);
+  /* How far the scenario box bleeds past the leftmost/rightmost lifeline,
+     so wide content cards don't get clipped by the box border. */
+  --scenario-bleed: 40px;
 }
 
 body {
@@ -23,7 +26,7 @@ body {
   border: 1px solid #ddd;
   border-radius: 8px;
   /* Extra left/right padding so far-left and far-right headers don't clip */
-  padding: 40px 60px; 
+  padding: 40px 60px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
   box-sizing: border-box;
 }
@@ -89,44 +92,55 @@ body {
 
 .event-row {
   position: relative;
+  z-index: 2; /* sit above the decorative scenario-box layer */
   min-height: 60px;
   width: 100%;
 }
 
-/* Message Arrow Line */
+/* Message Arrow Line
+   The line is deliberately shortened by ARROW_HEAD (8px, set in JS) on the
+   end(s) that get an arrowhead, and the arrowhead pseudo-element is offset
+   into that exact gap. This means the rectangle and the triangle never
+   overlap, which avoids the line's sharp corner poking through the
+   triangle's anti-aliased tip. */
 .message-arrow {
   position: absolute;
   height: 2px;
   background-color: var(--arrow-color);
   top: 15px;
+  z-index: 11;
 }
 
+/* Only .message-arrow::after is used by every arrow type. ::before is left
+   alone (no content) here so single-headed arrows don't grow a stray
+   pseudo-element box; arrow-double opts ::before back in below, with its
+   own complete ruleset. */
 .message-arrow::after {
   content: '';
   position: absolute;
-  top: -4px;
+  top: -4px; /* (10px arrowhead height - 2px line height) / 2 = 4px offset */
   width: 0;
   height: 0;
   border-style: solid;
 }
 
-/* Left-to-right arrow */
+/* Left-to-right arrow: head sits just past the (shortened) right end */
 .arrow-ltr::after {
-  right: 0;
+  right: -8px;
   border-width: 5px 0 5px 8px;
   border-color: transparent transparent transparent var(--arrow-color);
 }
 
-/* Right-to-left arrow */
+/* Right-to-left arrow: head sits just before the (shortened) left end */
 .arrow-rtl::after {
-  left: 0;
+  left: -8px;
   border-width: 5px 8px 5px 0;
   border-color: transparent var(--arrow-color) transparent transparent;
 }
 
-/* Double-headed arrow */
+/* Double-headed arrow: heads on both shortened ends */
 .arrow-double::after {
-  right: 0;
+  right: -8px;
   border-width: 5px 0 5px 8px;
   border-color: transparent transparent transparent var(--arrow-color);
 }
@@ -134,7 +148,7 @@ body {
   content: '';
   position: absolute;
   top: -4px;
-  left: 0;
+  left: -8px;
   width: 0;
   height: 0;
   border-style: solid;
@@ -181,17 +195,35 @@ body {
   border: 1px dashed #ddd;
   padding: 4px 6px;
   border-radius: 2px;
+  height: auto;
+  min-height: 40px;
+  box-sizing: border-box;
+  width: 100%;
 }
 
 .row-element img {
-  max-height: 40px;
+  display: block;
+  flex: 1 1 0%;
+  width: 100%;
+  height: auto;
   object-fit: contain;
+  min-width: 0;
+}
+
+.row-element span {
+  flex: 1 1 0%;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
 }
 
 .element-buttons {
   display: flex;
-  flex-direction: column;
   gap: 4px;
+  flex-direction: column;
+  flex-shrink: 0;
+  text-align: center;
 }
 
 .element-btn {
@@ -224,23 +256,39 @@ body {
   z-index: 12;
 }
 
-/* Scenario Border Elements */
+/* Decorative layer that holds scenario boxes. It sits over the full
+   events-container but is taken out of flex flow (position: absolute)
+   and ignores pointer events, so it never affects row layout or
+   coordinate percentages, and never blocks clicks on row content. */
+.scenario-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Scenario Border Elements
+   This is now a sibling overlay sized/positioned in JS from the actual
+   rendered top/bottom of its first and last row — it is NOT a parent of
+   those rows, so it can never change the coordinate space (percentages)
+   the rows use to align their arrows with the lifelines. */
 .scenario-box {
+  position: absolute;
+  left: calc(-1 * var(--scenario-bleed));
+  width: calc(100% + var(--scenario-bleed) * 2);
   border: 2px solid var(--scenario-border);
   background-color: var(--scenario-bg);
   border-radius: 6px;
-  padding: 20px;
-  margin: 15px 0;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  box-sizing: border-box;
 }
 
 .scenario-label {
   position: absolute;
-  top: 15px;
-  left: 10px;
+  top: -28px;
+  left: var(--scenario-bleed);
   font-weight: bold;
   color: var(--scenario-border);
   text-transform: uppercase;

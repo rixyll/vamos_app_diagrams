@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Compare Sequence Diagram</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="diagram"></div>
+
+    <script>
+      const config = {
+        title: "Compare",
+        columns: ["User", "PHP", "Python", "DB"],
+        flow: [
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "click compare",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "User",
+            title: "serve form",
+            elements: [
+              {
+                type: "image",
+                src: "assets/compare/compare_form.png",
+                buttons: [
+                  { text: "image", url: "assets/compare/compare_form.png" },
+                  { text: "html", url: "assets/compare/compare_form.html" },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "fill out form / press start",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "Python",
+            title: "start comparisson",
+            elements: [
+              {
+                type: "text",
+                value:
+                  "uv run main.compare_form.submit.py --inputPath tmp1.json --outputPath tmp2.json",
+                buttons: [
+                  {
+                    text: "tmp1.json",
+                    url: "assets/compare/compare_form.submit.request.json",
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "DB",
+            title: "add job to DB",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "User",
+            title: "display new job + spinner",
+            elements: [],
+          },
+          {
+            type: "scenario",
+            name: "Scenario 1",
+            flow: [
+              {
+                type: "message",
+                from: "User",
+                to: "PHP",
+                title: "stop job",
+                elements: [],
+              },
+              {
+                type: "message",
+                from: "PHP",
+                to: "Python",
+                title: "kill process",
+                elements: [
+                  {
+                    type: "text",
+                    value: "delete output file if it exists",
+                  },
+                ],
+              },
+              {
+                type: "message",
+                from: "PHP",
+                to: "DB",
+                title: "job status terminated",
+                elements: [],
+              },
+              {
+                type: "message",
+                from: "PHP",
+                to: "User",
+                title: "update job queue",
+                elements: [],
+              },
+            ],
+          },
+          {
+            type: "scenario",
+            name: "Scenario 2",
+            flow: [
+              {
+                type: "message",
+                from: "Python",
+                to: "PHP",
+                title: "fail response",
+                elements: [
+                  {
+                    type: "text",
+                    value: "response",
+                    buttons: [
+                      {
+                        text: "tmp2.json",
+                        url: "assets/compare/compare_form.submit.response2.json",
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                type: "message",
+                from: "PHP",
+                to: "DB",
+                title: "job status failed",
+                elements: [],
+              },
+              {
+                type: "message",
+                from: "PHP",
+                to: "User",
+                title: "update job queue",
+                elements: [],
+              },
+            ],
+          },
+          {
+            type: "scenario",
+            name: "Scenario 3",
+            flow: [
+              {
+                type: "annotation",
+                column: "Python",
+                text: "generate comparison file",
+              },
+              {
+                type: "message",
+                from: "Python",
+                to: "DB",
+                title: "add output file info",
+                elements: [],
+              },
+              {
+                type: "message",
+                from: "Python",
+                to: "PHP",
+                title: "success response",
+                elements: [
+                  {
+                    type: "text",
+                    value: "response",
+                    buttons: [
+                      {
+                        text: "tmp2.json",
+                        url: "assets/compare/compare_form.submit.response.json",
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                type: "message",
+                from: "PHP",
+                to: "User",
+                title: "update job queue",
+                elements: [],
+              },
+            ],
+          },
+        ],
+      };
+    </script>
+    <script src="diagram.js"></script>
+    <script>
+      drawDiagram(config, "diagram");
+    </script>
+  </body>
+</html>

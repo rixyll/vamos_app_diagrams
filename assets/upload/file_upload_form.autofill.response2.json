@@ -1,0 +1,14 @@
+{
+  "metadata": {
+    "fileType": "file_upload_form.autofill.response",
+    "formatVersion": 0
+  },
+  "file_info.nickname": "asdasdasd",
+  "file_info.currency": null, // couldn't auto fill
+  "file_info.file_type_id": null, // couldn't auto fill
+  "columns": {
+    // column position index : column_label_id
+    "0": 0,
+    "1": 1
+  }
+}

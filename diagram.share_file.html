@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Share/Unshare File Sequence Diagram</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="diagram"></div>
+
+    <script>
+      // Direct diagram render logic
+      const config = {
+        title: "Share/Unshare File",
+        columns: ["User", "PHP", "Python", "DB"],
+        flow: [
+          {
+            type: "message",
+            from: "User",
+            to: "PHP",
+            title: "click share/unshare",
+            elements: [],
+          },
+          {
+            type: "message",
+            from: "PHP",
+            to: "DB",
+            title: "update db",
+            elements: [],
+          },
+        ],
+      };
+    </script>
+    <script src="diagram.js"></script>
+    <script>
+      drawDiagram(config, "diagram");
+    </script>
+  </body>
+</html>

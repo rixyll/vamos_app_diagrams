@@ -1,135 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sequence Diagrams Portal</title>
-  <style>
-    :root {
-      --sidebar-width: 250px;
-      --bg-dark: #2c3e50;
-      --active-blue: #3498db;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sequence Diagrams Portal</title>
+    <style>
+      :root {
+        --sidebar-width: 250px;
+        --bg-dark: #2c3e50;
+        --active-blue: #3498db;
+      }
 
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      display: flex;
-      height: 100vh;
-      background-color: #f5f6fa;
-      overflow: hidden;
-    }
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        height: 100vh;
+        background-color: #f5f6fa;
+        overflow: hidden;
+      }
 
-    /* Navigation Sidebar */
-    .sidebar {
-      width: var(--sidebar-width);
-      background-color: var(--bg-dark);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-      z-index: 10;
-    }
+      /* Navigation Sidebar */
+      .sidebar {
+        width: var(--sidebar-width);
+        background-color: var(--bg-dark);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+      }
 
-    .sidebar-header {
-      padding: 24px 16px;
-      font-size: 18px;
-      font-weight: bold;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      text-align: center;
-      letter-spacing: 0.5px;
-    }
+      .sidebar-header {
+        padding: 24px 16px;
+        font-size: 18px;
+        font-weight: bold;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        letter-spacing: 0.5px;
+      }
 
-    .nav-list {
-      list-style: none;
-      padding: 0;
-      margin: 20px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+      .nav-list {
+        list-style: none;
+        padding: 0;
+        margin: 20px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
 
-    .nav-item button {
-      width: 100%;
-      background: none;
-      border: none;
-      color: #b8c2cc;
-      text-align: left;
-      padding: 14px 20px;
-      font-size: 15px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border-left: 4px solid transparent;
-    }
+      .nav-item button {
+        width: 100%;
+        background: none;
+        border: none;
+        color: #b8c2cc;
+        text-align: left;
+        padding: 14px 20px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-left: 4px solid transparent;
+      }
 
-    .nav-item button:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      color: #fff;
-    }
+      .nav-item button:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+        color: #fff;
+      }
 
-    .nav-item.active button {
-      background-color: rgba(52, 152, 219, 0.15);
-      color: #fff;
-      border-left-color: var(--active-blue);
-      font-weight: 600;
-    }
+      .nav-item.active button {
+        background-color: rgba(52, 152, 219, 0.15);
+        color: #fff;
+        border-left-color: var(--active-blue);
+        font-weight: 600;
+      }
 
-    /* Main Iframe Viewer Area */
-    .viewer-container {
-      flex-grow: 1;
-      height: 100%;
-      position: relative;
-    }
+      /* Main Iframe Viewer Area */
+      .viewer-container {
+        flex-grow: 1;
+        height: 100%;
+        position: relative;
+      }
 
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      background-color: #fafafa;
-    }
-  </style>
-</head>
-<body>
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        background-color: #fafafa;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        App Diagrams <span id="version">DEV</span>
+      </div>
+      <ul class="nav-list" id="navList">
+        <li class="nav-item active">
+          <button onclick="loadDiagram('diagram.file_upload_form.html', this)">
+            1. File Upload
+          </button>
+        </li>
+        <li class="nav-item">
+          <button onclick="loadDiagram('diagram.compare_form.html', this)">
+            2. Compare Sheets
+          </button>
+        </li>
+        <li class="nav-item">
+          <button onclick="loadDiagram('diagram.autofill_form.html', this)">
+            3. Autofill Form
+          </button>
+        </li>
+        <li class="nav-item">
+          <button
+            onclick="loadDiagram('diagram.file_info_edit_form.html', this)"
+          >
+            4. Edit File Info
+          </button>
+        </li>
+        <li class="nav-item">
+          <button onclick="loadDiagram('diagram.delete_file.html', this)">
+            5. Delete File
+          </button>
+        </li>
+        <li class="nav-item">
+          <button onclick="loadDiagram('diagram.share_file.html', this)">
+            6. Share/Unshare File
+          </button>
+        </li>
+        <li class="nav-item">
+          <button onclick="loadDiagram('bugs_to_fix.html', this)">
+            7. Bugs to fix
+          </button>
+        </li>
+        <li class="nav-item">
+          <button onclick="loadDiagram('additional_info.html', this)">
+            8. Additional info
+          </button>
+        </li>
+      </ul>
+    </nav>
 
-  <!-- Navigation -->
-  <nav class="sidebar">
-    <div class="sidebar-header">
-      App Diagrams
-    </div>
-    <ul class="nav-list" id="navList">
-      <li class="nav-item active">
-        <button onclick="loadDiagram('upload_diagram.html', this)">1. File Upload</button>
-      </li>
-      <li class="nav-item">
-        <button onclick="loadDiagram('compare_diagram.html', this)">2. Compare Sheets</button>
-      </li>
-      <li class="nav-item">
-        <button onclick="loadDiagram('autofill_diagram.html', this)">3. Autofill Form</button>
-      </li>
-      <li class="nav-item">
-        <button onclick="loadDiagram('delete_file_diagram.html', this)">4. Delete File</button>
-      </li>
-    </ul>
-  </nav>
+    <!-- Interactive Diagram Viewer -->
+    <main class="viewer-container">
+      <iframe id="diagramFrame" src="diagram.file_upload_form.html"></iframe>
+    </main>
 
-  <!-- Interactive Diagram Viewer -->
-  <main class="viewer-container">
-    <iframe id="diagramFrame" src="upload_diagram.html"></iframe>
-  </main>
+    <script>
+      fetch("version.txt")
+        .then((r) => r.text())
+        .then((v) => (document.getElementById("version").textContent = v));
+      function loadDiagram(fileName, element) {
+        // Update iframe source
+        document.getElementById("diagramFrame").src = fileName;
 
-  <script>
-    function loadDiagram(fileName, element) {
-      // Update iframe source
-      document.getElementById('diagramFrame').src = fileName;
+        // Reset list state styles
+        const listItems = document.querySelectorAll(".nav-item");
+        listItems.forEach((item) => item.classList.remove("active"));
 
-      // Reset list state styles
-      const listItems = document.querySelectorAll('.nav-item');
-      listItems.forEach(item => item.classList.remove('active'));
-
-      // Highlight current tab button parent
-      element.parentElement.classList.add('active');
-    }
-  </script>
-</body>
+        // Highlight current tab button parent
+        element.parentElement.classList.add("active");
+      }
+    </script>
+  </body>
 </html>
